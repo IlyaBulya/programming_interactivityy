@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0E0B0A">
+    <title>Roast &amp; Flow — Small batch coffee. Big city rhythm.</title>
+    <meta name="description" content="Roast &amp; Flow: craft coffee bar. Small batch coffee. Big city rhythm.">
+    <link rel="preload" href="assets/logo.svg" as="image" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="header" role="banner">
+      <div class="header__inner">
+        <a href="#hero" class="header__brand" aria-label="Roast &amp; Flow home">
+          <img src="assets/logo.svg" width="120" height="30" alt="Roast &amp; Flow">
+        </a>
+
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav__burger" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+            <span class="nav__burger-line" aria-hidden="true"></span>
+            <span class="nav__burger-line" aria-hidden="true"></span>
+            <span class="nav__burger-line" aria-hidden="true"></span>
+          </button>
+          <ul id="navMenu" class="nav__list">
+            <li><a class="nav__link" href="#about">About</a></li>
+            <li><a class="nav__link" href="#menu">Menu</a></li>
+            <li><a class="nav__link" href="#gallery">Gallery</a></li>
+            <li><a class="nav__link" href="#locations">Locations</a></li>
+            <li><a class="nav__link" href="#events">Events</a></li>
+            <li><a class="nav__link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="tray" aria-label="Mini tray">
+          <button class="tray__btn" aria-label="Open tray" aria-controls="trayPanel" aria-expanded="false" data-cursor="tap">
+            <span class="tray__icon" aria-hidden="true">🧺</span>
+            <span class="tray__count" aria-live="polite" aria-atomic="true">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+      <!-- Hero -->
+      <section id="hero" class="hero" aria-label="Hero — Roast and Flow">
+        <div class="hero__bg">
+          <!-- liquid blob background -->
+          <svg class="hero__blob" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="blobG" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#6A3B2E"/>
+                <stop offset="100%" stop-color="#0E0B0A"/>
+              </radialGradient>
+            </defs>
+            <g filter="url(#blur)" opacity="0.75">
+              <path fill="url(#blobG)" d="M448,320Q436,440,320,468Q204,496,133,398Q62,300,126,200Q190,100,308,93Q426,86,447,203Q468,320,448,320Z"/>
+            </g>
+            <filter id="blur"><feGaussianBlur in="SourceGraphic" stdDeviation="14"/></filter>
+          </svg>
+        </div>
+        <div class="hero__content">
+          <h1 class="hero__title js-split" aria-label="Roast and Flow">ROAST &amp; FLOW</h1>
+          <p class="hero__subtitle">Small batch coffee. Big city rhythm.</p>
+          <a href="#menu" class="btn btn--primary hero__cta js-magnetic" data-cursor="drag">Explore Menu</a>
+        </div>
+      </section>
+
+      <!-- About / Our Craft -->
+      <section id="about" class="section about" aria-labelledby="about-title">
+        <div class="container">
+          <header class="section__head">
+            <h2 id="about-title" class="section__title">Our Craft</h2>
+            <p class="section__lead">Small-batch roasting, transparent sourcing, precise recipes. We believe in balance, clarity of flavor and the ritual — cup by cup.</p>
+          </header>
+
+          <div class="marquee" aria-hidden="true">
+            <div class="marquee__track" data-marquee>
+              <span class="marquee__item">SLOW ROAST • FRESH GRIND • HAND-POURED • </span>
+              <span class="marquee__item">SLOW ROAST • FRESH GRIND • HAND-POURED • </span>
+              <span class="marquee__item">SLOW ROAST • FRESH GRIND • HAND-POURED • </span>
+            </div>
+          </div>
+
+          <div class="about__grid">
+            <figure class="about__media" data-parallax>
+              <img src="assets/bean-1.svg" width="320" height="320" loading="lazy" alt="Coffee beans close-up">
+            </figure>
+            <div class="about__text">
+              <p>
+                We roast gently and slowly to reveal natural sweetness and terroir. Our selection rotates seasonally — watch for fresh arrivals.
+              </p>
+              <p>
+                At the bar: espresso and filter with dialed-in extraction profiles, brew methods and signature drinks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Menu -->
+      <section id="menu" class="section menu" aria-labelledby="menu-title">
+        <div class="container">
+          <header class="section__head">
+            <h2 id="menu-title" class="section__title">Signature Menu</h2>
+            <p class="section__lead">Loaded from menu.json. Try filters and add-to-tray.</p>
+          </header>
+
+          <div class="filters" role="tablist" aria-label="Фильтры меню">
+            <button class="chip is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="chip" role="tab" aria-selected="false" data-filter="espresso">Espresso</button>
+            <button class="chip" role="tab" aria-selected="false" data-filter="filter">Filter</button>
+            <button class="chip" role="tab" aria-selected="false" data-filter="signature">Signature</button>
+            <span class="filters__indicator" aria-hidden="true"></span>
+          </div>
+
+          <div class="menu__grid" id="menuGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Gallery / Atmosphere -->
+      <section id="gallery" class="section gallery" aria-labelledby="gallery-title">
+        <div class="container">
+          <header class="section__head">
+            <h2 id="gallery-title" class="section__title">Atmosphere</h2>
+            <p class="section__lead">Fragments of atmosphere: light, steam, beans, city rhythm.</p>
+          </header>
+
+          <div class="gallery__grid" id="galleryGrid">
+            <button class="gallery__item" data-src="assets/gallery-1.svg" aria-label="Open image 1">
+              <img src="assets/gallery-1.svg" alt="Gallery 1" loading="lazy" width="400" height="400">
+            </button>
+            <button class="gallery__item" data-src="assets/gallery-2.svg" aria-label="Open image 2">
+              <img src="assets/gallery-2.svg" alt="Gallery 2" loading="lazy" width="400" height="400">
+            </button>
+            <button class="gallery__item" data-src="assets/gallery-3.svg" aria-label="Open image 3">
+              <img src="assets/gallery-3.svg" alt="Gallery 3" loading="lazy" width="400" height="400">
+            </button>
+            <button class="gallery__item" data-src="assets/gallery-4.svg" aria-label="Open image 4">
+              <img src="assets/gallery-4.svg" alt="Gallery 4" loading="lazy" width="400" height="400">
+            </button>
+            <button class="gallery__item" data-src="assets/gallery-5.svg" aria-label="Open image 5">
+              <img src="assets/gallery-5.svg" alt="Gallery 5" loading="lazy" width="400" height="400">
+            </button>
+            <button class="gallery__item" data-src="assets/gallery-6.svg" aria-label="Open image 6">
+              <img src="assets/gallery-6.svg" alt="Gallery 6" loading="lazy" width="400" height="400">
+            </button>
+            <button class="gallery__item" data-src="assets/gallery-7.svg" aria-label="Open image 7">
+              <img src="assets/gallery-7.svg" alt="Gallery 7" loading="lazy" width="400" height="400">
+            </button>
+            <button class="gallery__item" data-src="assets/gallery-8.svg" aria-label="Open image 8">
+              <img src="assets/gallery-8.svg" alt="Gallery 8" loading="lazy" width="400" height="400">
+            </button>
+            <button class="gallery__item" data-src="assets/gallery-9.svg" aria-label="Open image 9">
+              <img src="assets/gallery-9.svg" alt="Gallery 9" loading="lazy" width="400" height="400">
+            </button>
+            <button class="gallery__item" data-src="assets/gallery-10.svg" aria-label="Open image 10">
+              <img src="assets/gallery-10.svg" alt="Gallery 10" loading="lazy" width="400" height="400">
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Locations & Hours -->
+      <section id="locations" class="section locations" aria-labelledby="locations-title">
+        <div class="container">
+          <header class="section__head">
+            <h2 id="locations-title" class="section__title">Locations &amp; Hours</h2>
+            <p class="section__lead">Two locations: El Born and Eixample. Same warm welcome and clean cups.</p>
+          </header>
+          <div class="locations__grid">
+            <article class="loc-card">
+              <header class="loc-card__head">
+                <img src="assets/icons/pin.svg" alt="Location" width="20" height="20" aria-hidden="true">
+                <h3 class="loc-card__title">Barcelona — El Born</h3>
+              </header>
+              <p class="loc-card__addr">c/ Princesa 21, El Born</p>
+              <p class="loc-card__hours">Mon–Fri 08:00–18:00, Sat–Sun 09:00–18:00</p>
+              <div class="loc-card__steam" aria-hidden="true"></div>
+            </article>
+            <article class="loc-card">
+              <header class="loc-card__head">
+                <img src="assets/icons/pin.svg" alt="Location" width="20" height="20" aria-hidden="true">
+                <h3 class="loc-card__title">Barcelona — Eixample</h3>
+              </header>
+              <p class="loc-card__addr">c/ Aragó 240, Eixample</p>
+              <p class="loc-card__hours">Mon–Fri 08:00–19:00, Sat–Sun 09:00–19:00</p>
+              <div class="loc-card__steam" aria-hidden="true"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Events / Workshops -->
+      <section id="events" class="section events" aria-labelledby="events-title">
+        <div class="container">
+          <header class="section__head">
+            <h2 id="events-title" class="section__title">Events &amp; Workshops</h2>
+            <p class="section__lead">Upcoming events and learning sessions.</p>
+          </header>
+          <ol class="timeline" aria-label="Events list">
+            <li class="timeline__item js-stagger">
+              <div class="timeline__dot" aria-hidden="true"></div>
+              <div class="timeline__card">
+                <h3 class="timeline__title">Cupping: Ethiopia vs. Colombia</h3>
+                <p class="timeline__meta">Saturday, 12:00 — El Born</p>
+                <p class="timeline__desc">Comparative tasting and roast-profile discussion.</p>
+              </div>
+            </li>
+            <li class="timeline__item js-stagger">
+              <div class="timeline__dot" aria-hidden="true"></div>
+              <div class="timeline__card">
+                <h3 class="timeline__title">Home V60 Essentials</h3>
+                <p class="timeline__meta">Sunday, 11:00 — Eixample</p>
+                <p class="timeline__desc">Hands-on filter coffee: grind, turbulence, recipe.</p>
+              </div>
+            </li>
+            <li class="timeline__item js-stagger">
+              <div class="timeline__dot" aria-hidden="true"></div>
+              <div class="timeline__card">
+                <h3 class="timeline__title">Signature Drinks Lab</h3>
+                <p class="timeline__meta">Wednesday, 18:30 — El Born</p>
+                <p class="timeline__desc">Finding balance in signature drinks: syrups, acidity, texture.</p>
+              </div>
+            </li>
+            <li class="timeline__item js-stagger">
+              <div class="timeline__dot" aria-hidden="true"></div>
+              <div class="timeline__card">
+                <h3 class="timeline__title">Latte Art Jam</h3>
+                <p class="timeline__meta">Friday, 19:00 — Eixample</p>
+                <p class="timeline__desc">Friendly battle and tips for stable microfoam.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Contact & Newsletter -->
+      <section id="contact" class="section contact" aria-labelledby="contact-title">
+        <div class="container">
+          <header class="section__head">
+            <h2 id="contact-title" class="section__title">Contact &amp; Newsletter</h2>
+            <p class="section__lead">Drop us a line and subscribe for beans and events updates.</p>
+          </header>
+
+          <div class="contact__grid">
+            <form class="form" id="newsletterForm" novalidate>
+              <label class="form__label" for="email">Email</label>
+              <div class="form__row">
+                <input id="email" class="form__input" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="emailHelp">
+                <button class="btn btn--neon" type="submit" data-cursor="tap" aria-label="Подписаться">Subscribe</button>
+              </div>
+              <p id="emailHelp" class="form__help" aria-live="polite"></p>
+              <div class="confetti" aria-hidden="true"></div>
+            </form>
+
+            <div class="contact__links">
+              <a class="icon-link" href="#" aria-label="Email">
+                <img src="assets/icons/mail.svg" width="20" height="20" alt="Email icon"><span>hello@roastandflow.cafe</span>
+              </a>
+              <a class="icon-link" href="#" aria-label="Instagram">
+                <img src="assets/icons/instagram.svg" width="20" height="20" alt="Instagram"><span>@roastandflow</span>
+              </a>
+              <a class="icon-link" href="#" aria-label="Twitter">
+                <img src="assets/icons/twitter.svg" width="20" height="20" alt="Twitter"><span>@roastandflow</span>
+              </a>
+              <a class="icon-link" href="#" aria-label="Facebook">
+                <img src="assets/icons/facebook.svg" width="20" height="20" alt="Facebook"><span>/roastandflow</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div class="container footer__inner">
+        <p class="footer__copy">© <span id="year"></span> Roast &amp; Flow</p>
+        <nav class="footer__nav" aria-label="Footer">
+          <a href="#hero" class="footer__link">Top</a>
+          <a href="#about" class="footer__link">About</a>
+          <a href="#menu" class="footer__link">Menu</a>
+          <a href="#contact" class="footer__link">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Lightbox overlay -->
+    <div class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+      <h2 id="lightboxTitle" class="sr-only">Image viewer</h2>
+      <button class="lightbox__close" aria-label="Close" data-cursor="tap">×</button>
+      <img class="lightbox__img" alt="Gallery image" src="" width="1200" height="1200">
+      <button class="lightbox__prev" aria-label="Previous" data-cursor="tap">‹</button>
+      <button class="lightbox__next" aria-label="Next" data-cursor="tap">›</button>
+    </div>
+
+    <!-- Tray: overlay + panel -->
+    <div class="tray-overlay" hidden></div>
+    <aside id="trayPanel" class="tray-panel" role="dialog" aria-modal="true" aria-labelledby="trayTitle" hidden>
+      <div class="tray-panel__inner">
+        <header class="tray-panel__head">
+          <h2 id="trayTitle" class="tray-panel__title">Your tray</h2>
+          <button class="tray-panel__close" aria-label="Close tray" data-cursor="tap">×</button>
+        </header>
+        <div class="tray-panel__content">
+          <ul id="trayList" class="tray-list" aria-live="polite" aria-relevant="additions removals"></ul>
+          <p id="trayEmpty" class="tray-empty">Your tray is empty.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Custom Cursor (hidden on touch) -->
+    <div class="cursor" aria-hidden="true"><span class="cursor__label" aria-hidden="true"></span></div>
+
+    <!-- Inline fallback for menu.json when opened via file:// -->
+    <script id="menuData" type="application/json" hidden>
+      [
+        { "id": "rf-espresso-1", "title": "Double Espresso", "category": "espresso", "desc": "Dense double shot from our El Born blend. Bright sweetness and cocoa.", "price": 2.8, "badge": "BESTSELLER" },
+        { "id": "rf-espresso-2", "title": "Macchiato", "category": "espresso", "desc": "Espresso topped with microfoam. Bittersweet and creamy balance.", "price": 3.1 },
+        { "id": "rf-espresso-3", "title": "Cortado Barcelona", "category": "espresso", "desc": "1:1 espresso to milk, velvety texture, caramel notes.", "price": 3.4, "badge": "NEW" },
+        { "id": "rf-filter-1", "title": "V60 Ethiopia Yirgacheffe", "category": "filter", "desc": "Bright citrus, jasmine, bergamot. Clean and transparent profile.", "price": 4.5 },
+        { "id": "rf-filter-2", "title": "Kalita Colombia Huila", "category": "filter", "desc": "Juicy red currant, milk chocolate, long finish.", "price": 4.7 },
+        { "id": "rf-filter-3", "title": "AeroPress Guatemala Huehuetenango", "category": "filter", "desc": "Rich profile: hazelnut, cane sugar, gentle spice.", "price": 4.9 },
+        { "id": "rf-sign-1", "title": "Orange Zest Tonic", "category": "signature", "desc": "Espresso tonic with orange zest — refreshing and sparkling.", "price": 5.2, "badge": "BESTSELLER" },
+        { "id": "rf-sign-2", "title": "Cocoa Oat Draft", "category": "signature", "desc": "Cold draft with oat milk and cacao nibs.", "price": 5.4 },
+        { "id": "rf-sign-3", "title": "Spiced Honey Latte", "category": "signature", "desc": "Warm spices, floral honey and espresso — cozy and comforting.", "price": 5.6, "badge": "NEW" },
+        { "id": "rf-sign-4", "title": "Nitro Cold Brew", "category": "signature", "desc": "Silky texture, caramel hints, dense creamy head.", "price": 5.8, "badge": "BESTSELLER" }
+      ]
+    </script>
+
+    <script src="app.js" defer></script>
+  </body>
+  </html>
+
+

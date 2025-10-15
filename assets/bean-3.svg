@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title id="title">Coffee bean 3</title>
+  <defs>
+    <linearGradient id="b3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a3126"/>
+      <stop offset="100%" stop-color="#6A3B2E"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="80" rx="62" ry="68" fill="url(#b3)"/>
+  <path d="M80 24c-10 20-8 44 4 68 10 20 10 44-4 68" fill="none" stroke="#EAD7C1" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+</svg>
+
+
+
+
+

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title">
+  <title id="title">Gallery placeholder 4</title>
+  <defs>
+    <linearGradient id="g4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#171312"/>
+      <stop offset="100%" stop-color="#6A3B2E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#g4)"/>
+  <path d="M100 640c120-120 220-120 340 0s220 120 340 0" fill="none" stroke="#C1FF72" stroke-opacity="0.2" stroke-width="12"/>
+</svg>
+
+
+
+
+

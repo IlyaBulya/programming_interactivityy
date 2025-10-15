@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">Coffee cup icon</title>
+  <g fill="none" stroke="#F5F3F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 18h24a6 6 0 0 1 0 12H32c-1 6-4 10-10 10S12 36 10 30V18z"/>
+    <path d="M34 20h2a4 4 0 0 1 0 8h-4"/>
+    <path d="M18 10c0 2-2 2-2 4s2 2 2 4M24 10c0 2-2 2-2 4s2 2 2 4M30 10c0 2-2 2-2 4s2 2 2 4" opacity="0.8"/>
+  </g>
+</svg>
+
+
+

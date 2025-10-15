@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-labelledby="title">
+  <title id="title">Gallery placeholder 7</title>
+  <defs>
+    <linearGradient id="g7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C1FF72"/>
+      <stop offset="100%" stop-color="#6A3B2E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="#0E0B0A"/>
+  <circle cx="300" cy="320" r="140" fill="url(#g7)" opacity="0.25"/>
+  <circle cx="520" cy="520" r="180" fill="url(#g7)" opacity="0.15"/>
+</svg>
+
+
+
+
+
