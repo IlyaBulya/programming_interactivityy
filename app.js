@@ -2,7 +2,7 @@
   'use strict';
 
   // =====================
-  // Constants & Utilities
+  // Константы и утилиты
   // =====================
   const SELECTORS = {
     header: '.header',
@@ -43,7 +43,7 @@
   const MOTION = {
     magneticStrength: 0.15,
     scrollEase: 0.15,
-    parallaxMax: 30, // px
+    parallaxMax: 100, // пиксели
   };
 
   const SUPPORTS = {
@@ -51,7 +51,7 @@
     touch: 'ontouchstart' in window || navigator.maxTouchPoints > 0,
   };
 
-  // Enable custom cursor mode on non-touch devices
+  // Включаем кастомный курсор на устройствах без тач
   if (!SUPPORTS.touch) {
     document.documentElement.classList.add('has-custom-cursor');
   }
@@ -59,10 +59,10 @@
   const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
   // ============
-  // App bootstrap
+  // Инициализация приложения
   // ============
   document.addEventListener('DOMContentLoaded', () => {
-    // Remove custom cursor element entirely on touch devices
+    // На тач-устройствах полностью удаляем элемент кастомного курсора
     if (SUPPORTS.touch) {
       const cursorEl = document.querySelector(SELECTORS.cursor);
       if (cursorEl) cursorEl.remove();
@@ -85,7 +85,7 @@
   });
 
   // =======
-  // Header
+  // Шапка
   // =======
   function initHeader() {
     const header = document.querySelector(SELECTORS.header);
@@ -103,7 +103,7 @@
     burger.addEventListener('click', toggle, { passive: true });
     links.forEach(l => l.addEventListener('click', () => { if (isOpen) toggle(); }));
 
-    // Sticky background change
+    // Изменение фона шапки при скролле
     const onScroll = () => {
       const scrolled = window.scrollY > 8;
       header.classList.toggle('is-scrolled', scrolled);
@@ -111,7 +111,7 @@
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Active nav highlighting via IntersectionObserver
+    // Подсветка активного пункта меню через IntersectionObserver
     const sections = ['hero','about','menu','gallery','locations','events','contact']
       .map(id => document.getElementById(id))
       .filter(Boolean);
@@ -130,7 +130,7 @@
   }
 
   // ===================
-  // Smooth Anchor Scroll
+  // Плавный скролл к якорям
   // ===================
   function initRouterAnchors() {
     const links = document.querySelectorAll('a[href^="#"]');
@@ -149,7 +149,7 @@
   function smoothScrollTo(target) {
     const startY = window.scrollY;
     const rect = target.getBoundingClientRect();
-    const targetY = rect.top + startY - 64; // account for header height
+    const targetY = rect.top + startY - 64; // с учётом высоты шапки
     let currentY = startY;
     let rafId = null;
     const step = () => {
@@ -171,7 +171,7 @@
   }
 
   // ===========
-  // Split + Hero
+  // Разбиение текста и Hero
   // ===========
   function initSplitText() {
     document.querySelectorAll(SELECTORS.split).forEach(el => {
@@ -192,7 +192,7 @@
   }
 
   function initHeroReveal() {
-    if (SUPPORTS.reducedMotion) return; // keep content readable without motion
+    if (SUPPORTS.reducedMotion) return; // без движения для сохранения читабельности
     const title = document.querySelector(SELECTORS.heroTitle);
     const blob = document.querySelector('.hero__blob');
     if (!title) return;
@@ -208,18 +208,18 @@
         obs.disconnect();
       });
     }, { threshold: 0.6 });
-    // initialize state
+    // начальное состояние
     chars.forEach(ch => { ch.style.transform = 'translateY(24px)'; ch.style.opacity = '0'; });
     io.observe(title);
 
-    // cursor-driven dynamics in hero
+    // динамика в hero от движения курсора
     if (!SUPPORTS.touch && blob) {
       let hx = window.innerWidth / 2, hy = window.innerHeight / 2;
       let tx = hx, ty = hy;
       const follow = () => {
         hx += (tx - hx) * 0.15;
         hy += (ty - hy) * 0.15;
-        // slight parallax on blob and tilt on title
+        // лёгкий параллакс у blob и наклон заголовка
         const px = (hx / window.innerWidth - 0.5);
         const py = (hy / window.innerHeight - 0.5);
         blob.style.transform = `translate(calc(-50% + ${px * 20}px), calc(-50% + ${py * 20}px))`;
@@ -232,13 +232,13 @@
   }
 
   // ===============
-  // Magnetic button
+  // Магнитные кнопки
   // ===============
   function initMagneticButtons() {
-    if (SUPPORTS.touch) return; // keep standard UX on touch
+    if (SUPPORTS.touch) return; // оставляем обычный UX на тач-устройствах
     const buttons = document.querySelectorAll(SELECTORS.magnetic);
     buttons.forEach(btn => {
-      let x = 0, y = 0, tx = 0, ty = 0; // current and target offsets
+      let x = 0, y = 0, tx = 0, ty = 0; // текущие и целевые смещения
       let rafId = 0;
       const rect = () => btn.getBoundingClientRect();
 
@@ -264,7 +264,7 @@
   }
 
   // =====================
-  // Scroll-driven Parallax
+  // Параллакс при скролле
   // =====================
   function initParallax() {
     const items = Array.from(document.querySelectorAll(SELECTORS.parallax));
@@ -293,17 +293,17 @@
   }
 
   // ========
-  // Marquee
+  // Бегущая строка
   // ========
   function initMarquee() {
     const track = document.querySelector(SELECTORS.marqueeTrack);
     if (!track) return;
     let x = 0;
-    const speed = 0.4; // px per frame
+    const speed = 0.4; // пикселей на кадр
     let rafId = 0;
     const step = () => {
       x -= speed;
-      // reset at half width (we duplicated content 3 times in HTML)
+      // сброс при половине ширины (контент продублирован 3 раза в HTML)
       if (Math.abs(x) > track.scrollWidth / 3) x = 0;
       track.style.transform = `translateX(${x}px)`;
       rafId = requestAnimationFrame(step);
@@ -312,7 +312,7 @@
   }
 
   // =====
-  // Menu
+  // Меню
   // =====
   let MENU_DATA = [];
   let activeFilter = 'all';
@@ -327,7 +327,7 @@
   }
 
   function loadMenuData() {
-    // Try fetch first (works when served over http/https). If it fails (e.g., file://), fallback to inline script.
+    // Сначала пробуем fetch (работает по http/https). Если не вышло (например, file://), берём данные из встроенного скрипта.
     return fetch('menu.json', { cache: 'no-cache' })
       .then(r => {
         if (!r.ok) throw new Error('Network');
@@ -345,12 +345,6 @@
         return FALLBACK_MENU;
       });
   }
-
-  const FALLBACK_MENU = [
-    { id: 'fb-espresso-1', title: 'Double Espresso', category: 'espresso', desc: 'Dense double shot. Bright sweetness and cocoa.', price: 2.8, badge: 'BESTSELLER' },
-    { id: 'fb-filter-1', title: 'V60 Ethiopia', category: 'filter', desc: 'Citrus, jasmine, bergamot. Clean profile.', price: 4.5 },
-    { id: 'fb-sign-1', title: 'Nitro Cold Brew', category: 'signature', desc: 'Silky texture, caramel hints.', price: 5.8, badge: 'BESTSELLER' }
-  ];
 
   function renderMenu() {
     const grid = document.querySelector(SELECTORS.menuGrid);
@@ -373,7 +367,7 @@
           <button class="btn btn--primary js-add" data-cursor="tap" aria-label="Добавить ${item.title} в трей" data-id="${item.id}">Add to tray</button>
         </div>
       `;
-      // micro-tilt on mouse
+      // микро-наклон при движении мыши
       attachMicroTilt(card);
       frag.appendChild(card);
     });
@@ -382,7 +376,7 @@
   }
 
   // ============
-  // Filters chips
+  // Фильтры (чипы)
   // ============
   function initFilters() {
     const root = document.querySelector(SELECTORS.filters);
@@ -409,19 +403,19 @@
     chips.forEach(chip => {
       chip.addEventListener('click', () => setActive(chip.dataset.filter));
     });
-    // initial
+    // начальная позиция
     requestAnimationFrame(() => updateIndicator(chips[0]));
   }
 
   // ================
-  // Tray (fake cart)
+  // Трей (фиктивная корзина)
   // ================
   let trayCount = 0;
   function onAddToTray(ev) {
     trayCount += 1;
     const el = document.querySelector(SELECTORS.trayCount);
     el.textContent = String(trayCount);
-    // springy bump
+    // пружинящий бамп
     el.animate([
       { transform: 'scale(1)' },
       { transform: 'scale(1.25)' },
@@ -430,7 +424,7 @@
   }
 
   // ==========
-  // Tray panel
+  // Панель трея
   // ==========
   function initTray() {
     const btn = document.querySelector(SELECTORS.trayBtn);
@@ -475,7 +469,7 @@
   }
 
   // ============
-  // Lightbox
+  // Лайтбокс
   // ============
   let galleryItems = [];
   let currentIndex = 0;
@@ -520,7 +514,7 @@
   }
 
   // ==================
-  // Events staggered in
+  // Появление событий ступенчато
   // ==================
   function initEventsReveal() {
     const items = document.querySelectorAll(SELECTORS.timelineItem);
@@ -530,7 +524,7 @@
         if (!e.isIntersecting) return;
         const nodes = Array.from(e.target.parentElement.querySelectorAll('.js-stagger'));
         nodes.forEach((n, i) => {
-          setTimeout(() => n.classList.add('is-in'), i * 90);
+          setTimeout(() => n.classList.add('is-in'), i * 500);
         });
       });
     }, { threshold: .2 });
@@ -538,7 +532,7 @@
   }
 
   // ============
-  // Micro tilt
+  // Микро-наклон
   // ============
   function attachMicroTilt(card) {
     if (SUPPORTS.touch) return;
@@ -560,14 +554,14 @@
   }
 
   // ======
-  // Cursor
+  // Курсор
   // ======
   function initCursor() {
-    if (SUPPORTS.touch) return; // no custom cursor on touch devices
+    if (SUPPORTS.touch) return; // без кастомного курсора на тач-устройствах
     const cursor = document.querySelector(SELECTORS.cursor);
     const label = document.querySelector(SELECTORS.cursorLabel);
     if (!cursor || !label) return;
-    let x = 0, y = 0, tx = 0, ty = 0; // interpolated position
+    let x = 0, y = 0, tx = 0, ty = 0; // интерполируемая позиция
     const follow = () => {
       x += (tx - x) * 0.2;
       y += (ty - y) * 0.2;
@@ -599,7 +593,7 @@
   }
 
   // ==========
-  // Newsletter
+  // Рассылка
   // ==========
   function initNewsletter() {
     const form = document.querySelector(SELECTORS.newsletterForm);
@@ -651,7 +645,7 @@
   }
 
   // ======
-  // Footer
+  // Футер
   // ======
   function initFooterYear() {
     const y = document.querySelector(SELECTORS.year);

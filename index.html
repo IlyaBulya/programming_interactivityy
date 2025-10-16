@@ -46,9 +46,10 @@
 
     <main id="main" class="main" tabindex="-1">
       <!-- Hero -->
+      <!-- Раздел Hero -->
       <section id="hero" class="hero" aria-label="Hero — Roast and Flow">
         <div class="hero__bg">
-          <!-- liquid blob background -->
+          <!-- жидкий фон blob -->
           <svg class="hero__blob" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
               <radialGradient id="blobG" cx="50%" cy="50%" r="60%">
@@ -69,7 +70,7 @@
         </div>
       </section>
 
-      <!-- About / Our Craft -->
+      <!-- О нас / Наше ремесло -->
       <section id="about" class="section about" aria-labelledby="about-title">
         <div class="container">
           <header class="section__head">
@@ -101,7 +102,7 @@
         </div>
       </section>
 
-      <!-- Signature Menu -->
+      <!-- Фирменное меню -->
       <section id="menu" class="section menu" aria-labelledby="menu-title">
         <div class="container">
           <header class="section__head">
@@ -121,7 +122,7 @@
         </div>
       </section>
 
-      <!-- Gallery / Atmosphere -->
+      <!-- Галерея / Атмосфера -->
       <section id="gallery" class="section gallery" aria-labelledby="gallery-title">
         <div class="container">
           <header class="section__head">
@@ -164,7 +165,7 @@
         </div>
       </section>
 
-      <!-- Locations & Hours -->
+      <!-- Локации и часы работы -->
       <section id="locations" class="section locations" aria-labelledby="locations-title">
         <div class="container">
           <header class="section__head">
@@ -194,7 +195,7 @@
         </div>
       </section>
 
-      <!-- Events / Workshops -->
+      <!-- События / мастер-классы -->
       <section id="events" class="section events" aria-labelledby="events-title">
         <div class="container">
           <header class="section__head">
@@ -238,7 +239,7 @@
         </div>
       </section>
 
-      <!-- Contact & Newsletter -->
+      <!-- Контакты и рассылка -->
       <section id="contact" class="section contact" aria-labelledby="contact-title">
         <div class="container">
           <header class="section__head">
@@ -288,7 +289,7 @@
       </div>
     </footer>
 
-    <!-- Lightbox overlay -->
+    <!-- Оверлей лайтбокса -->
     <div class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
       <h2 id="lightboxTitle" class="sr-only">Image viewer</h2>
       <button class="lightbox__close" aria-label="Close" data-cursor="tap">×</button>
@@ -297,7 +298,7 @@
       <button class="lightbox__next" aria-label="Next" data-cursor="tap">›</button>
     </div>
 
-    <!-- Tray: overlay + panel -->
+    <!-- Трей: оверлей и панель -->
     <div class="tray-overlay" hidden></div>
     <aside id="trayPanel" class="tray-panel" role="dialog" aria-modal="true" aria-labelledby="trayTitle" hidden>
       <div class="tray-panel__inner">
@@ -312,10 +313,10 @@
       </div>
     </aside>
 
-    <!-- Custom Cursor (hidden on touch) -->
+    <!-- Кастомный курсор (скрыт на тач-устройствах) -->
     <div class="cursor" aria-hidden="true"><span class="cursor__label" aria-hidden="true"></span></div>
 
-    <!-- Inline fallback for menu.json when opened via file:// -->
+    <!-- Встроенный fallback для menu.json при открытии через file:// -->
     <script id="menuData" type="application/json" hidden>
       [
         { "id": "rf-espresso-1", "title": "Double Espresso", "category": "espresso", "desc": "Dense double shot from our El Born blend. Bright sweetness and cocoa.", "price": 2.8, "badge": "BESTSELLER" },
